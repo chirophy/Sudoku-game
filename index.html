@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>数独游戏</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>数独游戏</h1>
+
+      <div class="game-controls">
+        <div class="difficulty">
+          <label for="difficulty">难度</label>
+          <select id="difficulty">
+            <option value="easy">简单</option>
+            <option value="medium" selected>中等</option>
+            <option value="hard">困难</option>
+          </select>
+        </div>
+        <button id="new-game">开始新局</button>
+        <button id="check">检查答案</button>
+        <button id="solve">显示答案</button>
+        <button id="hint">提示</button>
+        <button id="show-candidates" aria-pressed="false">候选数</button>
+      </div>
+
+      <div class="status" id="status" role="status">请选择难度，开始新局。</div>
+
+      <div class="sudoku-container">
+        <div
+          id="sudoku-board"
+          class="sudoku-board"
+          role="group"
+          aria-label="数独棋盘"
+          tabindex="0"
+        ></div>
+
+        <div class="number-pad">
+          <button class="num-btn" data-num="1">1</button>
+          <button class="num-btn" data-num="2">2</button>
+          <button class="num-btn" data-num="3">3</button>
+          <button class="num-btn" data-num="4">4</button>
+          <button class="num-btn" data-num="5">5</button>
+          <button class="num-btn" data-num="6">6</button>
+          <button class="num-btn" data-num="7">7</button>
+          <button class="num-btn" data-num="8">8</button>
+          <button class="num-btn" data-num="9">9</button>
+          <button class="num-btn erase" data-num="0">擦除</button>
+        </div>
+      </div>
+
+      <div class="instructions">
+        <h3>玩法说明</h3>
+        <ol>
+          <li>选择难度，点击“开始新局”。</li>
+          <li>点击空格，或用 Tab 键进入棋盘后按方向键选择格子。</li>
+          <li>使用数字面板或键盘输入 1–9。</li>
+          <li>正确填满所有空格即可通关。</li>
+        </ol>
+        <p>
+          每行、每列和每个 3×3 宫都必须填入 1–9，数字不能重复。
+        </p>
+      </div>
+
+      <div class="timer">
+        用时 <span id="minutes">00</span>:<span id="seconds">00</span>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

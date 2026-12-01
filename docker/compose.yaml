@@ -1,0 +1,11 @@
+name: sudoku-game
+
+services:
+  sudoku:
+    image: sudoku-game:v1.0.1
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "${SUDOKU_PORT:-8100}:80"
+    restart: unless-stopped
