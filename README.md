@@ -4,28 +4,9 @@
 
 当前版本 **v1.0.1**
 
-## Docker 部署
+## 开始游戏
 
-安装 Docker 并确认 `docker compose version` 可用。首次部署时，克隆项目并启动服务：
-
-```sh
-git clone https://github.com/chirophy/Sudoku-game.git
-cd Sudoku-game
-docker compose -f docker/compose.yaml up -d --build
-docker compose -f docker/compose.yaml ps
-```
-
-在浏览器打开 [本机数独游戏](http://localhost:8100/)。如果部署在远程服务器，访问 `http://服务器IP:8100/`，并确保客户端可以连接该端口。
-
-默认将宿主机的 8100 端口映射到容器的 80 端口。如需改用 8101，在项目根目录的 `.env` 文件中添加 `SUDOKU_PORT=8101`，然后在该目录重新执行启动命令。
-
-停止服务并移除容器：
-
-```sh
-docker compose -f docker/compose.yaml down
-```
-
-使用 Docker CLI 单独启动或离线部署，请参阅 [Docker 部署文档](docker/README.md)。
+用浏览器打开项目维护者提供的游戏网址，即可游玩。选择难度后点击“开始新局”，再选中空格，用键盘或页面上的数字按钮填数。
 
 ## 版本记录
 
