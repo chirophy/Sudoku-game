@@ -7,7 +7,7 @@
 ## Docker 一键启动
 
 ```sh
-docker run -d --name sudoku --restart unless-stopped -p 8100:80 chirophy/sudoku
+docker run -d --name sudoku --restart unless-stopped -p 8100:80 chirophy/sudoku-game:v1.0.1
 ```
 
 启动后，在本机浏览器打开 [数独游戏](http://localhost:8100/)。如果 Docker 运行在远程服务器上，请将 `localhost` 换成服务器的 IP 地址或域名。
