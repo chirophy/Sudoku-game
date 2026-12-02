@@ -4,9 +4,13 @@
 
 当前版本 **v1.0.1**
 
-## 开始游戏
+## Docker 一键启动
 
-用浏览器打开项目维护者提供的游戏网址，即可游玩。选择难度后点击“开始新局”，再选中空格，用键盘或页面上的数字按钮填数。
+```sh
+docker run -d --name sudoku --restart unless-stopped -p 8100:80 chirophy/sudoku
+```
+
+启动后，在本机浏览器打开 [数独游戏](http://localhost:8100/)。如果 Docker 运行在远程服务器上，请将 `localhost` 换成服务器的 IP 地址或域名。
 
 ## 版本记录
 
