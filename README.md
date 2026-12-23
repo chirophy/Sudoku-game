@@ -110,6 +110,7 @@ docker run -d --name sudoku --restart unless-stopped -p 8100:80 chirophy/sudoku-
 ├── index.html      # 游戏主页面
 ├── styles.css      # 样式表
 ├── script.js       # 游戏逻辑
+├── icon.svg        # 项目 SVG 图标
 ├── docker/         # Dockerfile、Compose 配置及部署文档
 └── README.md       # 项目文档
 ```

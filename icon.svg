@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="数独游戏图标">
+  <defs>
+    <!-- 主背景蓝色渐变，呼应 styles.css 的 #2196f3 / #1976d2 主题 -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#29a3f7" />
+      <stop offset="50%" stop-color="#2196f3" />
+      <stop offset="100%" stop-color="#1565c0" />
+    </linearGradient>
+
+    <!-- 普通棋盘格微渐变 -->
+    <linearGradient id="cellGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f5faff" />
+    </linearGradient>
+
+    <!-- 固定题面格（given）渐变 -->
+    <linearGradient id="givenGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf5fe" />
+      <stop offset="100%" stop-color="#d6ecfd" />
+    </linearGradient>
+
+    <!-- 中央绿色提示/高亮格渐变，呼应 styles.css 的 #4caf50 / #388e3c 按钮与提示色 -->
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5cc961" />
+      <stop offset="55%" stop-color="#4caf50" />
+      <stop offset="100%" stop-color="#388e3c" />
+    </linearGradient>
+
+    <!-- 柔和卡片阴影 -->
+    <filter id="cellShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0d47a1" flood-opacity="0.22" />
+    </filter>
+  </defs>
+
+  <!-- 圆角图标底板 -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bgGrad)" />
+  <!-- 顶部柔和内高光边框 -->
+  <rect x="10" y="10" width="492" height="492" rx="102" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="4" />
+
+  <!-- 3x3 数独宫格组：单格 116x116，间距 16，外边距 66 -->
+  <g filter="url(#cellShadow)">
+    <!-- Row 0 -->
+    <!-- (0,0) 固定题面格: 5 -->
+    <g transform="translate(66, 66)">
+      <rect width="116" height="116" rx="22" fill="url(#givenGrad)" />
+      <path d="M 75,29 L 42,29 L 40,54 C 46,48 53,46 60,46 C 72,46 80,55 80,68 C 80,81 71,90 57,90 C 47,90 40,86 36,80"
+            fill="none" stroke="#1976d2" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- (1,0) 普通格: 3 -->
+    <g transform="translate(198, 66)">
+      <rect width="116" height="116" rx="22" fill="url(#cellGrad)" />
+      <path d="M 40,35 C 44,29 51,27 59,27 C 70,27 78,33 78,42 C 78,50 71,56 60,57 L 53,57 M 60,57 C 72,58 80,65 80,74 C 80,84 71,90 59,90 C 49,90 42,87 38,81"
+            fill="none" stroke="#1565c0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- (2,0) 候选数格: 候选 2, 6 -->
+    <g transform="translate(330, 66)">
+      <rect width="116" height="116" rx="22" fill="url(#cellGrad)" />
+      <!-- 3x3 候选数点阵（完整宫格中缺失的 2 和 6 高亮显示） -->
+      <circle cx="32" cy="32" r="5" fill="#d8ebfc" />
+      <circle cx="58" cy="32" r="8" fill="#42a5f5" />
+      <circle cx="84" cy="32" r="5" fill="#d8ebfc" />
+      <circle cx="32" cy="58" r="5" fill="#d8ebfc" />
+      <circle cx="58" cy="58" r="5" fill="#d8ebfc" />
+      <circle cx="84" cy="58" r="8" fill="#42a5f5" />
+      <circle cx="32" cy="84" r="5" fill="#d8ebfc" />
+      <circle cx="58" cy="84" r="5" fill="#d8ebfc" />
+      <circle cx="84" cy="84" r="5" fill="#d8ebfc" />
+    </g>
+
+    <!-- Row 1 -->
+    <!-- (0,1) 普通格: 8 -->
+    <g transform="translate(66, 198)">
+      <rect width="116" height="116" rx="22" fill="url(#cellGrad)" />
+      <ellipse cx="58" cy="42.5" rx="17" ry="15" fill="none" stroke="#1565c0" stroke-width="11.5" />
+      <ellipse cx="58" cy="73.5" rx="20.5" ry="16" fill="none" stroke="#1565c0" stroke-width="11.5" />
+    </g>
+
+    <!-- (1,1) 中央绿色焦点格: 9 -->
+    <g transform="translate(198, 198)">
+      <rect width="116" height="116" rx="22" fill="url(#accentGrad)" />
+      <rect x="3" y="3" width="110" height="110" rx="19" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2.5" />
+      <circle cx="58" cy="46" r="18.5" fill="none" stroke="#ffffff" stroke-width="12" />
+      <path d="M 76.5,47 C 76.5,67 71,82 55,89 C 49,91 44,90 41,87"
+            fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- (2,1) 普通格: 1 -->
+    <g transform="translate(330, 198)">
+      <rect width="116" height="116" rx="22" fill="url(#cellGrad)" />
+      <path d="M 45,39 L 60,28 L 60,89 M 44,89 L 75,89"
+            fill="none" stroke="#1565c0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- Row 2 -->
+    <!-- (0,2) 候选数格: 候选 2, 6 -->
+    <g transform="translate(66, 330)">
+      <rect width="116" height="116" rx="22" fill="url(#cellGrad)" />
+      <circle cx="32" cy="32" r="5" fill="#d8ebfc" />
+      <circle cx="58" cy="32" r="8" fill="#42a5f5" />
+      <circle cx="84" cy="32" r="5" fill="#d8ebfc" />
+      <circle cx="32" cy="58" r="5" fill="#d8ebfc" />
+      <circle cx="58" cy="58" r="5" fill="#d8ebfc" />
+      <circle cx="84" cy="58" r="8" fill="#42a5f5" />
+      <circle cx="32" cy="84" r="5" fill="#d8ebfc" />
+      <circle cx="58" cy="84" r="5" fill="#d8ebfc" />
+      <circle cx="84" cy="84" r="5" fill="#d8ebfc" />
+    </g>
+
+    <!-- (1,2) 普通格: 7 -->
+    <g transform="translate(198, 330)">
+      <rect width="116" height="116" rx="22" fill="url(#cellGrad)" />
+      <path d="M 39,29 L 78,29 L 53,89"
+            fill="none" stroke="#1565c0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- (2,2) 固定题面格: 4 -->
+    <g transform="translate(330, 330)">
+      <rect width="116" height="116" rx="22" fill="url(#givenGrad)" />
+      <path d="M 65,89 L 65,29 L 35,69 L 78,69"
+            fill="none" stroke="#1976d2" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+</svg>

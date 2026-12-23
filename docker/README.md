@@ -4,7 +4,7 @@
 
 ## 使用 Docker Compose 部署
 
-将 `docker/` 文件夹和项目根目录的 `index.html`、`styles.css`、`script.js` 复制到装有 Docker 和 Docker Compose 的服务器，保持原目录结构。在项目根目录运行以下命令。
+将 `docker/` 文件夹和项目根目录的 `index.html`、`styles.css`、`script.js`、`icon.svg` 复制到装有 Docker 和 Docker Compose 的服务器，保持原目录结构。在项目根目录运行以下命令。
 
 ```sh
 docker compose -f docker/compose.yaml up -d --build
@@ -17,6 +17,7 @@ docker compose -f docker/compose.yaml ps
 curl -fI http://127.0.0.1:8100/
 curl -fI http://127.0.0.1:8100/styles.css
 curl -fI http://127.0.0.1:8100/script.js
+curl -fI http://127.0.0.1:8100/icon.svg
 ```
 
 如果宿主机的 8100 端口已被占用，可以在项目根目录的 `.env` 中添加 `SUDOKU_PORT=8101`，然后重新执行启动命令。浏览器改用对应端口。
