@@ -1,6 +1,6 @@
 # 数独游戏 Docker 部署
 
-当前游戏镜像标记为 `sudoku-game:v1.0.1`。镜像使用 Nginx 的 `stable-alpine` 基础镜像提供静态页面。[Nginx 官方镜像](https://hub.docker.com/_/nginx)
+当前镜像统一标记为 `chirophy/sudoku-game:latest`。镜像基于非 root 的 [nginxinc/nginx-unprivileged](https://hub.docker.com/r/nginxinc/nginx-unprivileged) `stable-alpine` 基础镜像构建，容器内监听 `8080` 端口，内置 `server_tokens off`、基础安全响应头（CSP、`X-Content-Type-Options`、`X-Frame-Options` 等）以及 `HEALTHCHECK` 健康检查。
 
 ## 使用 Docker Compose 部署
 
@@ -11,7 +11,9 @@ docker compose -f docker/compose.yaml up -d --build
 docker compose -f docker/compose.yaml ps
 ```
 
-启动后，在浏览器访问 `http://服务器IP:8100/`。在服务器本机可用以下命令检查页面和静态资源的 HTTP 响应。
+`docker/compose.yaml` 默认启用了只读根文件系统（`read_only: true`）、最小权限（`cap_drop: [ALL]`）与 `no-new-privileges:true`。
+
+启动后，在浏览器访问 `http://服务器IP:8100/`。在服务器本机可用以下命令检查页面、静态资源和安全响应头：
 
 ```sh
 curl -fI http://127.0.0.1:8100/
@@ -22,7 +24,7 @@ curl -fI http://127.0.0.1:8100/icon.svg
 
 如果宿主机的 8100 端口已被占用，可以在项目根目录的 `.env` 中添加 `SUDOKU_PORT=8101`，然后重新执行启动命令。浏览器改用对应端口。
 
-停止并移除容器。
+停止并移除容器：
 
 ```sh
 docker compose -f docker/compose.yaml down
@@ -30,22 +32,25 @@ docker compose -f docker/compose.yaml down
 
 ## 仅使用 Docker 部署
 
-在项目根目录构建并启动镜像。
+在项目根目录构建并启动镜像：
 
 ```sh
-docker build -f docker/Dockerfile -t sudoku-game:v1.0.1 .
-docker run -d --name sudoku-game --restart unless-stopped -p 8100:80 sudoku-game:v1.0.1
+docker build -f docker/Dockerfile -t chirophy/sudoku-game:latest .
+docker run -d --name sudoku --restart unless-stopped \
+  --read-only --tmpfs /tmp:size=16M,noexec,nosuid --tmpfs /var/cache/nginx:size=16M,noexec,nosuid \
+  --cap-drop ALL --security-opt no-new-privileges:true \
+  -p 8100:8080 chirophy/sudoku-game:latest
 ```
 
-如果目标服务器无法拉取基础镜像，可以在有网络且目标架构一致的 Docker 环境中执行上面的构建命令，再导出镜像。
+如果目标服务器无法拉取基础镜像，可以在有网络且目标架构一致的 Docker 环境中执行上面的构建命令，再导出镜像：
 
 ```sh
-docker image save -o sudoku-game-v1.0.1.tar sudoku-game:v1.0.1
+docker image save -o sudoku-game-latest.tar chirophy/sudoku-game:latest
 ```
 
-把归档复制到目标服务器，导入后启动。
+把归档复制到目标服务器，导入后启动：
 
 ```sh
-docker image load -i sudoku-game-v1.0.1.tar
-docker run -d --name sudoku-game --restart unless-stopped -p 8100:80 sudoku-game:v1.0.1
+docker image load -i sudoku-game-latest.tar
+docker run -d --name sudoku --restart unless-stopped -p 8100:8080 chirophy/sudoku-game:latest
 ```

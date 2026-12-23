@@ -1,7 +1,18 @@
 document.addEventListener("DOMContentLoaded", () => {
   const board = document.getElementById("sudoku-board");
   const difficultySelect = document.getElementById("difficulty");
+  const checkBtn = document.getElementById("check");
+  const solveBtn = document.getElementById("solve");
+  const hintBtn = document.getElementById("hint");
   const candidatesBtn = document.getElementById("show-candidates");
+  const numButtons = Array.from(document.querySelectorAll(".num-btn"));
+  const gameActionButtons = [
+    checkBtn,
+    solveBtn,
+    hintBtn,
+    candidatesBtn,
+    ...numButtons,
+  ];
   const statusDiv = document.getElementById("status");
   const minutesSpan = document.getElementById("minutes");
   const secondsSpan = document.getElementById("seconds");
@@ -46,6 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let startedAt = 0;
 
   setupEventListeners();
+  updateControlsState();
 
   function setupEventListeners() {
     board.addEventListener("click", (event) => {
@@ -55,14 +67,20 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!cell) return;
 
       const index = Number(cell.dataset.index);
-      if (puzzle[index] === 0) {
-        selectCell(index);
-        board.focus({ preventScroll: true });
-      }
+      selectCell(index);
+      board.focus({ preventScroll: true });
     });
 
     board.addEventListener("keydown", (event) => {
-      if (!gameActive || event.ctrlKey || event.altKey || event.metaKey) return;
+      if (
+        !gameActive ||
+        event.isComposing ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.metaKey
+      ) {
+        return;
+      }
 
       if (/^[1-9]$/.test(event.key)) {
         event.preventDefault();
@@ -78,17 +96,27 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    document.querySelectorAll(".num-btn").forEach((button) => {
+    numButtons.forEach((button) => {
       button.addEventListener("click", () => {
         setSelectedValue(Number(button.dataset.num));
+        focusBoardIfActive();
       });
     });
 
     document.getElementById("new-game").addEventListener("click", startNewGame);
-    document.getElementById("check").addEventListener("click", checkSolution);
-    document.getElementById("solve").addEventListener("click", solvePuzzle);
-    document.getElementById("hint").addEventListener("click", giveHint);
-    candidatesBtn.addEventListener("click", toggleCandidates);
+    checkBtn.addEventListener("click", () => {
+      checkSolution();
+      focusBoardIfActive();
+    });
+    solveBtn.addEventListener("click", solvePuzzle);
+    hintBtn.addEventListener("click", () => {
+      giveHint();
+      focusBoardIfActive();
+    });
+    candidatesBtn.addEventListener("click", () => {
+      toggleCandidates();
+      focusBoardIfActive();
+    });
 
     document.addEventListener("visibilitychange", () => {
       if (gameActive && !document.hidden) {
@@ -106,11 +134,24 @@ document.addEventListener("DOMContentLoaded", () => {
     selectedIndex = currentGrid.indexOf(0);
     hintedCells.clear();
     gameActive = true;
+    updateControlsState();
     setCandidatesVisible(false);
     renderBoard();
     startTimer();
     setStatus("新局已开始，祝你好运！");
     board.focus({ preventScroll: true });
+  }
+
+  function updateControlsState() {
+    gameActionButtons.forEach((button) => {
+      button.disabled = !gameActive;
+    });
+  }
+
+  function focusBoardIfActive() {
+    if (gameActive) {
+      board.focus({ preventScroll: true });
+    }
   }
 
   function generatePuzzle(difficulty) {
@@ -266,8 +307,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function setStatus(message, isCheckResult = false) {
+  function setStatus(message, isCheckResult = false, tone = "") {
     statusDiv.textContent = message;
+    statusDiv.classList.toggle("success", tone === "success");
+    statusDiv.classList.toggle("error", tone === "error");
     showingCheckResult = isCheckResult;
   }
 
@@ -275,7 +318,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!gameActive) return;
 
     if (cellIndices.some((index) => hasConflict(currentGrid, index))) {
-      setStatus("棋盘上有重复的数字，请检查标红格子。", true);
+      setStatus("棋盘上有重复的数字，请检查标红格子。", true, "error");
     } else if (currentGrid.includes(0)) {
       setStatus("目前没有数字冲突，棋盘还没填完。", true);
     } else {
@@ -310,6 +353,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function finishGame(solvedByPlayer) {
     gameActive = false;
+    updateControlsState();
     stopTimer();
     const finalTime = updateTimerDisplay();
     setCandidatesVisible(false);
@@ -317,7 +361,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const message = solvedByPlayer
       ? "恭喜通关！用时 " + finalTime + "。"
       : "已显示完整答案。";
-    setStatus(message);
+    setStatus(message, false, solvedByPlayer ? "success" : "");
   }
 
   function setCandidatesVisible(visible) {

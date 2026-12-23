@@ -2,10 +2,18 @@ name: sudoku-game
 
 services:
   sudoku:
-    image: sudoku-game:v1.0.1
+    image: chirophy/sudoku-game:latest
     build:
       context: ..
       dockerfile: docker/Dockerfile
     ports:
-      - "${SUDOKU_PORT:-8100}:80"
+      - "${SUDOKU_PORT:-8100}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16M,noexec,nosuid
+      - /var/cache/nginx:size=16M,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     restart: unless-stopped

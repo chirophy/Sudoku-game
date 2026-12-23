@@ -20,11 +20,11 @@
             <option value="hard">困难</option>
           </select>
         </div>
-        <button id="new-game">开始新局</button>
-        <button id="check">检查答案</button>
-        <button id="solve">显示答案</button>
-        <button id="hint">提示</button>
-        <button id="show-candidates" aria-pressed="false">候选数</button>
+        <button type="button" id="new-game">开始新局</button>
+        <button type="button" id="check" disabled>检查答案</button>
+        <button type="button" id="solve" disabled>显示答案</button>
+        <button type="button" id="hint" disabled>提示</button>
+        <button type="button" id="show-candidates" aria-pressed="false" disabled>候选数</button>
       </div>
 
       <div class="status" id="status" role="status">请选择难度，开始新局。</div>
@@ -39,16 +39,16 @@
         ></div>
 
         <div class="number-pad">
-          <button class="num-btn" data-num="1">1</button>
-          <button class="num-btn" data-num="2">2</button>
-          <button class="num-btn" data-num="3">3</button>
-          <button class="num-btn" data-num="4">4</button>
-          <button class="num-btn" data-num="5">5</button>
-          <button class="num-btn" data-num="6">6</button>
-          <button class="num-btn" data-num="7">7</button>
-          <button class="num-btn" data-num="8">8</button>
-          <button class="num-btn" data-num="9">9</button>
-          <button class="num-btn erase" data-num="0">擦除</button>
+          <button type="button" class="num-btn" data-num="1" disabled>1</button>
+          <button type="button" class="num-btn" data-num="2" disabled>2</button>
+          <button type="button" class="num-btn" data-num="3" disabled>3</button>
+          <button type="button" class="num-btn" data-num="4" disabled>4</button>
+          <button type="button" class="num-btn" data-num="5" disabled>5</button>
+          <button type="button" class="num-btn" data-num="6" disabled>6</button>
+          <button type="button" class="num-btn" data-num="7" disabled>7</button>
+          <button type="button" class="num-btn" data-num="8" disabled>8</button>
+          <button type="button" class="num-btn" data-num="9" disabled>9</button>
+          <button type="button" class="num-btn erase" data-num="0" disabled>擦除</button>
         </div>
       </div>
 
