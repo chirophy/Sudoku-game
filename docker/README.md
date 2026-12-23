@@ -1,6 +1,6 @@
 # 数独游戏 Docker 部署
 
-当前镜像统一标记为 `chirophy/sudoku-game:latest`。镜像基于非 root 的 [nginxinc/nginx-unprivileged](https://hub.docker.com/r/nginxinc/nginx-unprivileged) `stable-alpine` 基础镜像构建，容器内监听 `8080` 端口，内置 `server_tokens off`、基础安全响应头（CSP、`X-Content-Type-Options`、`X-Frame-Options` 等）以及 `HEALTHCHECK` 健康检查。
+当前版本为 **v1.0.2**，默认镜像配置保持使用 `chirophy/sudoku-game:latest`（Docker Hub 同时发布 `latest` 与 `v1.0.2` 两个标签）。镜像基于非 root 的 [nginxinc/nginx-unprivileged](https://hub.docker.com/r/nginxinc/nginx-unprivileged) `stable-alpine` 基础镜像构建，容器内监听 `8080` 端口，内置 `server_tokens off`、基础安全响应头（CSP、`X-Content-Type-Options`、`X-Frame-Options` 等）以及 `HEALTHCHECK` 健康检查。
 
 ## 使用 Docker Compose 部署
 
